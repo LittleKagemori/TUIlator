@@ -1,43 +1,26 @@
-﻿// See https://aka.ms/new-console-template for more information
-
+﻿// Spectre Console lib
 using Spectre.Console;
+// Terminal GUI libs
+using Terminal.Gui.App;
+using Terminal.Gui.ViewBase;
+using Terminal.Gui.Views;
 
-namespace TUIlator
+ConsoleApp();
+
+static void ConsoleApp()
 {
-    class Program
+    // NOTE: check wtf this is
+    using IApplication app = Application.Create();
+    app.Init();
+
+    using Window window = new() { Title = "Hello, World! (Press ESC to DIE)" };
+    Label label = new()
     {
-        static void AnsiConsoleTest()
-        {
-            // Styled text with markup
-            AnsiConsole.MarkupLine("[bold blue]Welcome[/] to [green]Spectre.Console[/]!");
+        Text = "Hello, Terminal.Gui v2!",
+        X = Pos.Center(),
+        Y = Pos.Center(),
+    };
 
-            // A simple table
-            var table = new Table()
-                .AddColumn("Feature")
-                .AddColumn("Description")
-                .AddRow("[green]Markup[/]", "Rich text with colors and styles")
-                .AddRow("[blue]Tables[/]", "Structured data display")
-                .AddRow("[yellow]Progress[/]", "Spinners and progress bars");
-            AnsiConsole.Write(table);
-
-            // Status spinner for work
-            AnsiConsole
-                .Status()
-                .Start(
-                    "Processing...",
-                    ctx =>
-                    {
-                        Thread.Sleep(2500);
-                    }
-                );
-
-            AnsiConsole.MarkupLine("[green]Done![/]");
-        }
-
-        static void Main(string[] args)
-        {
-            // Console.WriteLine("Hello, World!");
-            AnsiConsoleTest();
-        }
-    }
+    window.Add(label);
+    app.Run(window);
 }
