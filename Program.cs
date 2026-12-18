@@ -11,16 +11,19 @@ static void ConsoleApp()
 {
     // NOTE: check wtf this is
     using IApplication app = Application.Create();
+    using Window window = new() { Title = "Hello, World! (Press ESC to DIE)" };
+    using Button buttonTest = new() { };
+
+    // using IDisposable grid = TableData.CreateGrid() {};
+
     app.Init();
 
-    using Window window = new() { Title = "Hello, World! (Press ESC to DIE)" };
-    Label label = new()
-    {
-        Text = "Hello, Terminal.Gui v2!",
-        X = Pos.Center(),
-        Y = Pos.Center(),
-    };
+    // {
+    //     Text = "Hello, Terminal.Gui v2!",
+    //     X = Pos.Center(),
+    //     Y = Pos.Center(),
+    // };
 
-    window.Add(label);
+    // window.Add(label);
     app.Run(window);
 }
