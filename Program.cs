@@ -1,29 +1,17 @@
-﻿// Spectre Console lib
-using Spectre.Console;
-// Terminal GUI libs
 using Terminal.Gui.App;
 using Terminal.Gui.ViewBase;
 using Terminal.Gui.Views;
 
-ConsoleApp();
+using IApplication app = Application.Create();
+app.Init();
 
-static void ConsoleApp()
+using Window window = new() { Title = "Hello World (Esc to quit)" };
+Label label = new()
 {
-    // NOTE: check wtf this is
-    using IApplication app = Application.Create();
-    using Window window = new() { Title = "Hello, World! (Press ESC to DIE)" };
-    using Button buttonTest = new() { };
+    Text = "Hello, Terminal.Gui v2!",
+    X = Pos.Center(),
+    Y = Pos.Center()
+};
+window.Add(label);
 
-    // using IDisposable grid = TableData.CreateGrid() {};
-
-    app.Init();
-
-    // {
-    //     Text = "Hello, Terminal.Gui v2!",
-    //     X = Pos.Center(),
-    //     Y = Pos.Center(),
-    // };
-
-    // window.Add(label);
-    app.Run(window);
-}
+app.Run(window);
